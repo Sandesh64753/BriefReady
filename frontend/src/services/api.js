@@ -67,3 +67,87 @@ export async function submitAnalysisRequest(clientMessage) {
     body: JSON.stringify({ client_message: clientMessage }),
   });
 }
+
+export async function generateQuestions(analysis, existingQuestions = []) {
+  return apiRequest("/api/v1/questions/generate", {
+    method: "POST",
+    body: JSON.stringify({
+      analysis,
+      existing_questions: existingQuestions,
+    }),
+  });
+}
+
+export async function generateDeliverables(analysis, existingDeliverables = []) {
+  return apiRequest("/api/v1/deliverables/generate", {
+    method: "POST",
+    body: JSON.stringify({
+      analysis,
+      existing_deliverables: existingDeliverables,
+    }),
+  });
+}
+
+export async function generateBrief(
+  analysis,
+  existingDeliverables = [],
+  existingBrief = null
+) {
+  return apiRequest("/api/v1/brief/generate", {
+    method: "POST",
+    body: JSON.stringify({
+      analysis,
+      existing_deliverables: existingDeliverables,
+      existing_brief: existingBrief,
+    }),
+  });
+}
+
+export async function checkReadiness(analysis, deliverables = [], questions = []) {
+  return apiRequest("/api/v1/ready-check", {
+    method: "POST",
+    body: JSON.stringify({ analysis, deliverables, questions }),
+  });
+}
+
+export async function analyzeClientReply({
+  originalMessage,
+  previousAnalysis,
+  clientReply,
+  existingQuestions = [],
+  existingDeliverables = [],
+  existingBrief = null,
+}) {
+  return apiRequest("/api/v1/reply/analyze", {
+    method: "POST",
+    body: JSON.stringify({
+      original_message: originalMessage,
+      previous_analysis: previousAnalysis,
+      client_reply: clientReply,
+      existing_questions: existingQuestions,
+      existing_deliverables: existingDeliverables,
+      existing_brief: existingBrief,
+    }),
+  });
+}
+
+export async function approveBrief({
+  brief,
+  readiness,
+  requirements = [],
+  missingInformation = [],
+  reviewerLabel = "Session Reviewer",
+  notes = null,
+}) {
+  return apiRequest("/api/v1/brief/approve", {
+    method: "POST",
+    body: JSON.stringify({
+      brief,
+      readiness,
+      requirements,
+      missing_information: missingInformation,
+      reviewer_label: reviewerLabel,
+      notes,
+    }),
+  });
+}

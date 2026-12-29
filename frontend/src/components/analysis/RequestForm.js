@@ -56,7 +56,7 @@ export default function RequestForm({ onResult, onClearResult }) {
 
     try {
       const data = await submitAnalysisRequest(trimmed);
-      if (onResult) onResult(data);
+      if (onResult) onResult(data, trimmed);
     } catch (err) {
       setApiError(err.message || "Unable to complete requirement analysis.");
     } finally {

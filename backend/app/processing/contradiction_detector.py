@@ -56,10 +56,20 @@ _STOPWORDS = {
 }
 
 
+_SYNONYMS = {
+    "pay": "payment",
+    "paying": "payment",
+    "payments": "payment",
+    "photos": "photo",
+    "photographs": "photo",
+}
+
+
 def _topic_tokens(text: str) -> set[str]:
     tokens = set(tokenize_content_words(text))
     normalized = set()
     for tok in tokens - _STOPWORDS:
+        tok = _SYNONYMS.get(tok, tok)
         # Simple stem normalization for plurals (payments -> payment)
         if len(tok) > 4 and tok.endswith("s"):
             normalized.add(tok[:-1])

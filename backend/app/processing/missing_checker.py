@@ -12,7 +12,11 @@ def _has_numeric_budget(text: str, project: ProjectInfo) -> bool:
     if project.budget_mentioned and re.search(r"\d", project.budget_mentioned):
         return True
     return bool(
-        re.search(r"(\$|usd|eur|inr)\s*\d+|\d+\s*(k|dollars|usd|eur|inr)", text, re.IGNORECASE)
+        re.search(
+            r"(\$|usd|eur|inr|₹)\s*[\d,]+|[\d,]+\s*(k|dollars|usd|eur|inr|rupees)",
+            text,
+            re.IGNORECASE,
+        )
     )
 
 
@@ -21,7 +25,7 @@ def _has_concrete_deadline(text: str, project: ProjectInfo) -> bool:
         return True
     return bool(
         re.search(
-            r"\b(\d+\s+(days?|weeks?|months?)|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{4}-\d{2}-\d{2})\b",
+            r"\b(\d+\s+(days?|weeks?|months?)|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|\d{4}-\d{2}-\d{2})\b",
             text,
             re.IGNORECASE,
         )
@@ -48,28 +52,43 @@ def detect_missing_information(
 
     missing: list[MissingInfoItem] = []
 
-    for rule in rules:
+    for idx, rule in enumerate(rules, start=1):
+        status = "MISSING"
         if rule.field_name == "budget":
-            if _has_numeric_budget(original_message, project):
+            if _has_numeric_budget(combined_text, project):
                 continue
+            if project.budget_mentioned:
+                status = "NEEDS_CLARIFICATION"
         elif rule.field_name == "deadline":
-            if _has_concrete_deadline(original_message, project):
+            if _has_concrete_deadline(combined_text, project):
                 continue
+            if project.deadline_mentioned or project.timeline_mentioned:
+                status = "NEEDS_CLARIFICATION"
         elif rule.field_name == "deliverables":
             if project.deliverables_mentioned or any(
                 r.category == "deliverable" and r.status == "confirmed" for r in requirements
             ):
                 continue
         elif any(kw in combined_text for kw in rule.keywords):
-            continue
+            # If the topic was mentioned in an unclear requirement, flag as NEEDS_CLARIFICATION
+            has_unclear = any(
+                r.status == "unclear" and any(kw in r.description.lower() for kw in rule.keywords)
+                for r in requirements
+            )
+            if not has_unclear:
+                continue
+            status = "NEEDS_CLARIFICATION"
 
         missing.append(
             MissingInfoItem(
+                id=f"MISS-{len(missing) + 1:03d}",
                 field_name=rule.field_name,
+                field=rule.field_name,
                 description=rule.description,
                 reason=rule.reason,
                 priority=rule.priority,
-                status="missing",
+                status=status,
+                blocking_for_quote=rule.blocking_for_quote,
             )
         )
 

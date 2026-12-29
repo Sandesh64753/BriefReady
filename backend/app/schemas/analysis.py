@@ -18,11 +18,14 @@ class LLMExtractionResult(BaseModel):
 class MissingInfoItem(BaseModel):
     """Deterministic missing project information item."""
 
+    id: str = "MISS-001"
     field_name: str
+    field: str = ""
     description: str
     reason: str
     priority: Literal["HIGH", "MEDIUM", "LOW"]
-    status: Literal["missing"] = "missing"
+    status: Literal["MISSING", "PARTIALLY_AVAILABLE", "NEEDS_CLARIFICATION", "RESOLVED", "missing"] = "MISSING"
+    blocking_for_quote: bool = True
 
 
 class AnalysisSummary(BaseModel):

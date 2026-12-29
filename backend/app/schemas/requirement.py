@@ -47,6 +47,8 @@ class Requirement(BaseModel):
     description: str
     category: str
     status: Literal["confirmed", "unclear"]
+    ai_status: Literal["confirmed", "unclear"] | None = None
+    source: Literal["ORIGINAL_REQUEST", "CLIENT_REPLY"] = "ORIGINAL_REQUEST"
     evidence: str | None = None
     evidence_status: EvidenceStatus
     evidence_details: EvidenceVerification
@@ -54,5 +56,6 @@ class Requirement(BaseModel):
     is_excluded: bool = False
     has_contradiction: bool = False
     needs_review: bool = False
+    manually_edited: bool = False
     review_reason: str | None = None
     clarification_reason: str | None = None
