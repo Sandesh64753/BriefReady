@@ -2,16 +2,16 @@ import { WORKFLOW_STEPS } from "@/utils/constants";
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-b border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 space-y-10">
-        <div className="max-w-2xl space-y-2.5">
-          <p className="text-sm font-semibold uppercase tracking-wider text-teal-700">
+    <section id="how-it-works" className="border-b border-slate-800 bg-slate-900/40">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 space-y-10">
+        <div className="max-w-3xl space-y-2.5">
+          <p className="text-sm font-semibold uppercase tracking-wider text-teal-400">
             How It Works
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             A structured workflow from raw message to approved brief
           </h2>
-          <p className="text-base text-slate-600">
+          <p className="text-base sm:text-lg text-slate-300">
             Every step separates interpretation from verification so assumptions
             are never mistaken for client commitments.
           </p>
@@ -21,15 +21,15 @@ export default function HowItWorks() {
           {WORKFLOW_STEPS.map((item) => (
             <div
               key={item.step}
-              className="rounded-lg border border-slate-200 bg-white p-6 space-y-2"
+              className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-2.5"
             >
-              <span className="font-mono text-xs font-semibold text-teal-700">
+              <span className="font-mono text-xs font-semibold text-teal-400">
                 STEP {item.step}
               </span>
-              <h3 className="text-base font-semibold text-slate-900">
+              <h3 className="text-base sm:text-lg font-semibold text-white">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm sm:text-base leading-relaxed text-slate-400">
                 {item.description}
               </p>
             </div>
