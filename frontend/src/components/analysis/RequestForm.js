@@ -67,12 +67,12 @@ export default function RequestForm({ onResult }) {
   }
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-5">
+    <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-5">
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold text-white">
           Analyse a client request
         </h2>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-400">
           Paste the client&apos;s email, chat message, or project inquiry below.
           In Phase 1, this validates your input against the FastAPI backend.
         </p>
@@ -82,6 +82,7 @@ export default function RequestForm({ onResult }) {
         <Textarea
           id="client-message"
           label="Original client message"
+          dark
           rows={8}
           value={message}
           onChange={(e) => {
@@ -95,7 +96,7 @@ export default function RequestForm({ onResult }) {
 
         <div
           id="message-counts"
-          className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"
+          className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400"
         >
           <span>
             {formatNumber(charCount)} / {formatNumber(MAX_CLIENT_MESSAGE_LENGTH)}{" "}
@@ -104,7 +105,7 @@ export default function RequestForm({ onResult }) {
           <button
             type="button"
             onClick={handleLoadExample}
-            className="font-medium text-teal-700 hover:text-teal-800 hover:underline"
+            className="font-medium text-teal-400 hover:text-teal-300 hover:underline"
           >
             Load example message
           </button>
@@ -112,7 +113,7 @@ export default function RequestForm({ onResult }) {
 
         <p
           id="privacy-note"
-          className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600"
+          className="rounded-md border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs text-slate-400"
         >
           Your request text will be processed by the configured AI provider when
           analysis is enabled. No database stores your messages in this MVP.
@@ -121,7 +122,7 @@ export default function RequestForm({ onResult }) {
         <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
           <Button
             type="button"
-            variant="secondary"
+            variant="secondaryDark"
             onClick={handleClear}
             disabled={isLoading || (!message && !response && !apiError)}
           >
@@ -136,51 +137,51 @@ export default function RequestForm({ onResult }) {
       </form>
 
       {isLoading && (
-        <LoadingState message="Sending request to FastAPI backend..." />
+        <LoadingState dark message="Sending request to FastAPI backend..." />
       )}
 
       {apiError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="flex items-start gap-2.5 rounded-md border border-rose-800 bg-rose-950/60 px-4 py-3 text-sm text-rose-200"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
           <div>
             <p className="font-medium">Backend request failed</p>
-            <p className="text-xs text-rose-700">{apiError}</p>
+            <p className="text-xs text-rose-300">{apiError}</p>
           </div>
         </div>
       )}
 
       {response && (
-        <div className="rounded-md border border-teal-200 bg-teal-50/60 p-4 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-teal-900">
-            <CheckCircle2 className="h-4 w-4 text-teal-700" />
+        <div className="rounded-md border border-teal-800 bg-teal-950/40 p-4 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-semibold text-teal-300">
+            <CheckCircle2 className="h-4 w-4 text-teal-400" />
             Phase 1 Backend Validation Accepted
           </div>
-          <p className="text-sm text-slate-700">{response.message}</p>
+          <p className="text-sm text-slate-300">{response.message}</p>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1 pt-1 text-xs sm:grid-cols-4">
             <div>
-              <dt className="text-slate-500">Phase</dt>
-              <dd className="font-mono font-medium text-slate-900">
+              <dt className="text-slate-400">Phase</dt>
+              <dd className="font-mono font-medium text-slate-100">
                 {response.phase}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Engine Status</dt>
-              <dd className="font-mono font-medium text-slate-900">
+              <dt className="text-slate-400">Engine Status</dt>
+              <dd className="font-mono font-medium text-slate-100">
                 {response.engine_status}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Characters</dt>
-              <dd className="font-mono font-medium text-slate-900">
+              <dt className="text-slate-400">Characters</dt>
+              <dd className="font-mono font-medium text-slate-100">
                 {response.character_count}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Words</dt>
-              <dd className="font-mono font-medium text-slate-900">
+              <dt className="text-slate-400">Words</dt>
+              <dd className="font-mono font-medium text-slate-100">
                 {response.word_count}
               </dd>
             </div>

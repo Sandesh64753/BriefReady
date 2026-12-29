@@ -8,6 +8,7 @@ export default function BriefsPage() {
     <AppLayout title="Project Briefs">
       <div className="space-y-8">
         <EmptyState
+          dark
           icon={FileText}
           title="No saved briefs in this MVP"
           description="BriefReady operates without a database in the initial MVP to protect client privacy. Generated briefs are reviewed and exported within your active session."
@@ -17,10 +18,10 @@ export default function BriefsPage() {
 
         <div className="space-y-3">
           <div className="space-y-1">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-white">
               Document-Style Brief Editor (Phase 1 Structural Preview)
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-400">
               Below is the structured document layout that Phase 3 will populate
               and allow you to edit and approve.
             </p>

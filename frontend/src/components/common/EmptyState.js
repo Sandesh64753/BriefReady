@@ -6,16 +6,39 @@ export default function EmptyState({
   description,
   actionLabel,
   actionHref,
+  dark = false,
 }) {
   return (
-    <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
+    <div
+      className={`rounded-lg border border-dashed px-6 py-10 text-center ${
+        dark
+          ? "border-slate-700 bg-slate-900/60"
+          : "border-slate-300 bg-white"
+      }`}
+    >
       {Icon && (
-        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600">
+        <div
+          className={`mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-md border ${
+            dark
+              ? "border-slate-700 bg-slate-800 text-slate-300"
+              : "border-slate-200 bg-slate-50 text-slate-600"
+          }`}
+        >
           <Icon className="h-5 w-5" />
         </div>
       )}
-      <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-      <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
+      <h3
+        className={`text-sm font-semibold ${
+          dark ? "text-slate-100" : "text-slate-900"
+        }`}
+      >
+        {title}
+      </h3>
+      <p
+        className={`mx-auto mt-1 max-w-md text-sm ${
+          dark ? "text-slate-400" : "text-slate-600"
+        }`}
+      >
         {description}
       </p>
       {actionLabel && actionHref && (

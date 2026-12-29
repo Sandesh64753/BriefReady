@@ -27,23 +27,23 @@ export default function Sidebar({ open, onClose }) {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-slate-200 bg-white transition-transform duration-150 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-slate-800 bg-slate-900 text-slate-100 transition-transform duration-150 lg:static lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5">
+        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-6">
           <Link
             href="/"
-            className="flex items-center gap-2 text-base font-semibold tracking-tight text-slate-900"
+            className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-slate-900 text-xs font-bold text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded bg-teal-600 text-sm font-bold text-white">
               B
             </span>
             BriefReady
@@ -51,14 +51,14 @@ export default function Sidebar({ open, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-500 hover:bg-slate-100 lg:hidden"
+            className="rounded p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
             aria-label="Close navigation menu"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Workspace">
+        <nav className="flex-1 space-y-1.5 px-4 py-5" aria-label="Workspace">
           {WORKSPACE_NAV_ITEMS.map((item) => {
             const Icon = ICON_MAP[item.icon] || FileText;
             const isActive = pathname === item.href;
@@ -68,15 +68,15 @@ export default function Sidebar({ open, onClose }) {
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-3 rounded-md px-3.5 py-2.5 text-[15px] font-medium transition-colors ${
                   isActive
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-slate-800 text-white"
+                    : "text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${
-                    isActive ? "text-teal-700" : "text-slate-400"
+                  className={`h-5 w-5 shrink-0 ${
+                    isActive ? "text-teal-400" : "text-slate-500"
                   }`}
                 />
                 {item.label}
@@ -85,9 +85,9 @@ export default function Sidebar({ open, onClose }) {
           })}
         </nav>
 
-        <div className="border-t border-slate-200 px-4 py-3 text-xs text-slate-500">
-          <p className="font-medium text-slate-700">Team Oni Protocol</p>
-          <p>Phase 1 Foundation MVP</p>
+        <div className="border-t border-slate-800 px-6 py-4 text-xs text-slate-400">
+          <p className="font-medium text-slate-200">Team Oni Protocol</p>
+          <p className="mt-0.5 text-slate-500">Phase 1 Foundation MVP</p>
         </div>
       </aside>
     </>

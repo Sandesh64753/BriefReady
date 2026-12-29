@@ -49,12 +49,12 @@ const FEATURES = [
 export default function Features() {
   return (
     <section id="features" className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-16 space-y-12">
-        <div className="max-w-xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 space-y-12">
+        <div className="max-w-2xl space-y-2.5">
+          <p className="text-sm font-semibold uppercase tracking-wider text-teal-700">
             Capabilities
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Built for clarity before quotation begins
           </h2>
         </div>
@@ -64,10 +64,10 @@ export default function Features() {
             const Icon = feature.icon;
             return (
               <div key={feature.title} className="space-y-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-teal-700">
-                  <Icon className="h-4 w-4" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-teal-700">
+                  <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-base font-semibold text-slate-900">
                   {feature.title}
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600">

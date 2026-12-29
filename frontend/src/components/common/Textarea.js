@@ -3,6 +3,7 @@ export default function Textarea({
   label,
   hint,
   error,
+  dark = false,
   className = "",
   ...props
 }) {
@@ -11,22 +12,42 @@ export default function Textarea({
       {label && (
         <label
           htmlFor={id}
-          className="block text-sm font-medium text-slate-900"
+          className={`block text-sm font-medium ${
+            dark ? "text-slate-200" : "text-slate-900"
+          }`}
         >
           {label}
         </label>
       )}
-      {hint && <p className="text-xs text-slate-500">{hint}</p>}
+      {hint && (
+        <p className={`text-xs ${dark ? "text-slate-400" : "text-slate-500"}`}>
+          {hint}
+        </p>
+      )}
       <textarea
         id={id}
-        className={`w-full rounded-md border bg-white px-3.5 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-700/20 ${
+        className={`w-full rounded-md border px-3.5 py-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500/30 ${
+          dark
+            ? "bg-slate-950 text-slate-100 placeholder:text-slate-500"
+            : "bg-white text-slate-900 placeholder:text-slate-400"
+        } ${
           error
-            ? "border-rose-400 focus:border-rose-600"
-            : "border-slate-300 focus:border-teal-700"
+            ? "border-rose-500 focus:border-rose-500"
+            : dark
+              ? "border-slate-700 focus:border-teal-500"
+              : "border-slate-300 focus:border-teal-700"
         } ${className}`}
         {...props}
       />
-      {error && <p className="text-xs font-medium text-rose-700">{error}</p>}
+      {error && (
+        <p
+          className={`text-xs font-medium ${
+            dark ? "text-rose-400" : "text-rose-700"
+          }`}
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 }

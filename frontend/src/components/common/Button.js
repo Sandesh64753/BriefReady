@@ -2,11 +2,15 @@ import Link from "next/link";
 
 const VARIANTS = {
   primary:
-    "bg-teal-700 text-white hover:bg-teal-800 focus-visible:outline-teal-700 border border-transparent",
+    "bg-teal-600 text-white hover:bg-teal-500 focus-visible:outline-teal-500 border border-transparent",
   secondary:
     "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 focus-visible:outline-slate-500",
+  secondaryDark:
+    "bg-slate-800 text-slate-100 border border-slate-700 hover:bg-slate-700 focus-visible:outline-slate-400",
   ghost:
     "bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:outline-slate-500 border border-transparent",
+  ghostDark:
+    "bg-transparent text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:outline-slate-400 border border-transparent",
 };
 
 const SIZES = {

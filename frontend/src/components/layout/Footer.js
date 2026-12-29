@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-start sm:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 lg:px-8 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
             <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-900 text-[11px] font-bold text-white">
@@ -69,7 +69,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-100 bg-slate-50">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-slate-500 sm:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-4 lg:px-8 text-xs text-slate-500 sm:flex-row">
           <p>&copy; 2026 BriefReady &mdash; Team Oni Protocol.</p>
           <p>AI interprets. Python verifies. Humans approve.</p>
         </div>

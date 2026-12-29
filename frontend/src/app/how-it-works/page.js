@@ -6,14 +6,14 @@ export default function HowItWorksPage() {
   return (
     <AppLayout title="How It Works">
       <div className="space-y-8">
-        <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+        <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-teal-400">
             Architectural Principle
           </p>
-          <h2 className="text-lg font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-white">
             AI interprets. Python verifies. Pydantic enforces. Humans approve.
           </h2>
-          <p className="text-sm leading-relaxed text-slate-600">
+          <p className="text-sm leading-relaxed text-slate-300">
             BriefReady never presents AI-generated assumptions as confirmed
             client requirements. Every extracted statement must be matched
             against an exact substring in the original client message, checked
@@ -25,15 +25,15 @@ export default function HowItWorksPage() {
           {WORKFLOW_STEPS.map((item) => (
             <div
               key={item.step}
-              className="rounded-lg border border-slate-200 bg-white p-5 space-y-1.5"
+              className="rounded-lg border border-slate-800 bg-slate-900 p-5 space-y-1.5"
             >
-              <span className="font-mono text-xs font-semibold text-teal-700">
+              <span className="font-mono text-xs font-semibold text-teal-400">
                 STEP {item.step}
               </span>
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-white">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-slate-400">
                 {item.description}
               </p>
             </div>
