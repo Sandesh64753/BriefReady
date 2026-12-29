@@ -1,0 +1,100 @@
+import {
+  AlertCircle,
+  CheckSquare,
+  FileText,
+  HelpCircle,
+  SearchCheck,
+  ShieldCheck,
+} from "lucide-react";
+
+const FEATURES = [
+  {
+    icon: SearchCheck,
+    title: "Requirement understanding",
+    description:
+      "Extracts functional goals, constraints, and exclusions from unstructured client emails and messages.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Evidence-backed classification",
+    description:
+      "Distinguishes CONFIRMED, UNCLEAR, and MISSING items with exact supporting quotes from the original text.",
+  },
+  {
+    icon: AlertCircle,
+    title: "Missing information detection",
+    description:
+      "Deterministically checks for absent essentials such as payment methods, timelines, and acceptance criteria.",
+  },
+  {
+    icon: HelpCircle,
+    title: "Clarification question generation",
+    description:
+      "Produces prioritized questions you can send directly to the client before estimating scope or cost.",
+  },
+  {
+    icon: FileText,
+    title: "Structured project briefs",
+    description:
+      "Assembles confirmed requirements and deliverables into an editable, document-style project brief.",
+  },
+  {
+    icon: CheckSquare,
+    title: "Human approval",
+    description:
+      "Keeps freelancers, developers, and project managers in full control before any brief is finalized.",
+  },
+];
+
+export default function Features() {
+  return (
+    <section id="features" className="border-b border-slate-200 bg-white">
+      <div className="mx-auto max-w-6xl px-6 py-16 space-y-12">
+        <div className="max-w-xl space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+            Capabilities
+          </p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            Built for clarity before quotation begins
+          </h2>
+        </div>
+
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <div key={feature.title} className="space-y-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-teal-700">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <h3 className="text-sm font-semibold text-slate-900">
+                  {feature.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  {feature.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 sm:p-8">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Product Principle
+            </p>
+            <h3 className="text-lg font-bold text-slate-900">
+              AI interprets. Python verifies. Humans approve.
+            </h3>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Language models are helpful for structuring messy prose, but they
+              should never silently confirm their own assumptions. BriefReady
+              verifies every claim against the client&apos;s exact words and
+              requires human sign-off before a brief is ready to quote.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

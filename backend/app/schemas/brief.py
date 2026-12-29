@@ -1,6 +1,7 @@
 """Foundational requirement and brief schemas."""
 
 from enum import Enum
+
 from pydantic import BaseModel, Field
 
 

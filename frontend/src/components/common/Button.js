@@ -1,0 +1,41 @@
+import Link from "next/link";
+
+const VARIANTS = {
+  primary:
+    "bg-teal-700 text-white hover:bg-teal-800 focus-visible:outline-teal-700 border border-transparent",
+  secondary:
+    "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 focus-visible:outline-slate-500",
+  ghost:
+    "bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:outline-slate-500 border border-transparent",
+};
+
+const SIZES = {
+  sm: "px-3 py-1.5 text-xs",
+  md: "px-4 py-2 text-sm",
+  lg: "px-5 py-2.5 text-sm",
+};
+
+export default function Button({
+  children,
+  variant = "primary",
+  size = "md",
+  href,
+  className = "",
+  ...props
+}) {
+  const classes = `inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`;
+
+  if (href) {
+    return (
+      <Link href={href} className={classes} {...props}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button className={classes} {...props}>
+      {children}
+    </button>
+  );
+}

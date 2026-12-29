@@ -1,11 +1,12 @@
 """FastAPI application entrypoint."""
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
+from app.api.routes.analysis import router as analysis_router
 from app.api.routes.health import router as health_router
 from app.core.config import get_settings
+from app.core.exceptions import register_exception_handlers
 
 
 def create_app() -> FastAPI:
@@ -26,15 +27,10 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    @app.exception_handler(Exception)
-    async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
-        # Never log or echo raw client request text in error responses.
-        return JSONResponse(
-            status_code=500,
-            content={"detail": "An unexpected internal error occurred."},
-        )
+    register_exception_handlers(app)
 
-    app.include_router(health_router, prefix="/api/v1")
+    app.include_router(health_router)
+    app.include_router(analysis_router)
 
     return app
 
