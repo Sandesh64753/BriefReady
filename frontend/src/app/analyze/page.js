@@ -1,102 +1,112 @@
 "use client";
 
+import { useState } from "react";
+import { FileSearch } from "lucide-react";
 import AnalysisHeader from "@/components/analysis/AnalysisHeader";
 import RequestForm from "@/components/analysis/RequestForm";
 import RequirementList from "@/components/analysis/RequirementList";
 import StatusSection from "@/components/analysis/StatusSection";
-import Button from "@/components/common/Button";
+import EmptyState from "@/components/common/EmptyState";
+import StatusBadge from "@/components/common/StatusBadge";
 import AppLayout from "@/components/layout/AppLayout";
-import { PREVIEW_ANALYSIS_DATA } from "@/utils/constants";
 
 export default function AnalyzePage() {
-  const preview = PREVIEW_ANALYSIS_DATA;
+  const [analysis, setAnalysis] = useState(null);
+
+  const confirmedItems =
+    analysis?.requirements?.filter((r) => r.status === "confirmed") || [];
+  const unclearItems =
+    analysis?.requirements?.filter((r) => r.status === "unclear") || [];
+  const excludedItems = analysis?.excluded_requirements || [];
+  const missingItems = analysis?.missing_information || [];
 
   return (
     <AppLayout title="New Analysis">
       <div className="space-y-8">
-        <RequestForm />
+        <RequestForm
+          onResult={(data) => setAnalysis(data)}
+          onClearResult={() => setAnalysis(null)}
+        />
 
-        <div className="space-y-4 border-t border-slate-800 pt-8">
-          <div className="space-y-1">
-            <h2 className="text-base font-semibold text-white">
-              Analysis Dashboard Interface (Phase 1 Preview)
-            </h2>
-            <p className="text-xs text-slate-400">
-              Static structural preview of the Phase 2/3 requirement analysis
-              dashboard. Live AI extraction and Python evidence matching are
-              not enabled yet in Phase 1.
-            </p>
-          </div>
-
-          <AnalysisHeader
-            title={preview.projectTitle}
-            summary={preview.projectSummary}
-            readyToQuote={preview.readyToQuote}
+        {!analysis ? (
+          <EmptyState
+            dark
+            icon={FileSearch}
+            title="No analysis run yet"
+            description="Submit a client message above to extract requirements, verify supporting quotes in Python, detect negations or contradictions, and identify missing information."
           />
+        ) : (
+          <div className="space-y-6 border-t border-slate-800 pt-8">
+            <AnalysisHeader
+              project={analysis.project}
+              summary={analysis.summary}
+              metadata={analysis.metadata}
+            />
 
-          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-5 lg:grid-cols-2">
+              <StatusSection
+                title="Confirmed Requirements"
+                status="CONFIRMED"
+                description="Explicitly supported by verified quotes with no unresolved negation or ambiguity."
+              >
+                <RequirementList
+                  items={confirmedItems}
+                  emptyText="No requirements met strict Confirmed verification criteria."
+                />
+              </StatusSection>
+
+              <StatusSection
+                title="Unclear Requirements"
+                status="UNCLEAR"
+                description="Ambiguous wording, partial/unverified evidence, or contradictions requiring clarification."
+              >
+                <RequirementList
+                  items={unclearItems}
+                  emptyText="No unclear requirements flagged."
+                />
+              </StatusSection>
+            </div>
+
+            {excludedItems.length > 0 && (
+              <StatusSection
+                title="Explicitly Excluded / Negated Scope"
+                status="EXCLUDED"
+                description="Features the client explicitly stated they do not want."
+              >
+                <RequirementList items={excludedItems} />
+              </StatusSection>
+            )}
+
             <StatusSection
-              title="Confirmed Requirements"
-              status="CONFIRMED"
-              description="Explicitly supported by exact client quotes."
+              title="Missing Information"
+              status="MISSING"
+              description="Essential project details not provided, detected deterministically by Python rules."
             >
-              <RequirementList items={preview.confirmed} />
-            </StatusSection>
-
-            <StatusSection
-              title="Unclear Requirements"
-              status="UNCLEAR"
-              description="Mentioned by client but requiring clarification."
-            >
-              <RequirementList items={preview.unclear} />
-            </StatusSection>
-          </div>
-
-          <StatusSection
-            title="Missing Information"
-            status="MISSING"
-            description="Essential project details not provided in the message."
-          >
-            <RequirementList items={preview.missing} />
-          </StatusSection>
-
-          <div className="grid gap-5 lg:grid-cols-2">
-            <section className="rounded-lg border border-slate-800 bg-slate-900 p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-white">
-                Prioritized Clarification Questions
-              </h3>
-              <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-300">
-                {preview.clarificationQuestions.map((q) => (
-                  <li key={q.question}>
-                    <span className="font-semibold text-white">
-                      [{q.priority}]
-                    </span>{" "}
-                    {q.question}
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section className="rounded-lg border border-slate-800 bg-slate-900 p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-white">
-                Deliverables &amp; Human Review
-              </h3>
-              <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
-                {preview.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3">
+              {missingItems.length === 0 ? (
                 <p className="text-xs text-slate-400">
-                  Human review &amp; brief approval activates in Phase 3.
+                  No missing checklist items detected for this project category.
                 </p>
-                <Button href="/briefs" variant="secondaryDark" size="sm">
-                  Open Brief Editor Preview
-                </Button>
-              </div>
-            </section>
+              ) : (
+                <ul className="divide-y divide-slate-800">
+                  {missingItems.map((item) => (
+                    <li
+                      key={item.field_name}
+                      className="py-3.5 first:pt-0 last:pb-0 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-sm font-medium text-slate-100">
+                          {item.description}
+                        </p>
+                        <StatusBadge status={item.priority} />
+                      </div>
+                      <p className="text-xs text-slate-400">{item.reason}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </StatusSection>
           </div>
-        </div>
+        )}
       </div>
     </AppLayout>
   );

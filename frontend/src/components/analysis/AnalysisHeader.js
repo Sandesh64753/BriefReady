@@ -1,21 +1,62 @@
-import StatusBadge from "@/components/common/StatusBadge";
-
-export default function AnalysisHeader({ title, summary, readyToQuote }) {
+export default function AnalysisHeader({ project, summary, metadata }) {
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900 p-5 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <h2 className="text-base font-semibold text-white">{title}</h2>
-          <StatusBadge status="PREVIEW" dark />
+    <div className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-teal-400">
+            {project?.business_domain || "Project Overview"}
+          </p>
+          <h2 className="text-lg font-semibold text-white">
+            {project?.project_type || "Extracted Project Brief"}
+          </h2>
+          {project?.summary && (
+            <p className="text-sm text-slate-300">{project.summary}</p>
+          )}
         </div>
-        <StatusBadge status={readyToQuote?.status || "NOT_READY"} dark />
+
+        {metadata && (
+          <div className="rounded border border-slate-800 bg-slate-950 px-3 py-2 text-right text-xs text-slate-400">
+            <p className="font-mono text-slate-200">
+              {metadata.provider.toUpperCase()} &middot; {metadata.model}
+            </p>
+            <p>{metadata.processing_time_ms} ms</p>
+          </div>
+        )}
       </div>
-      <p className="text-sm text-slate-300">{summary}</p>
-      {readyToQuote?.reason && (
-        <p className="rounded border border-rose-800 bg-rose-950/50 px-3 py-2 text-xs text-rose-200">
-          <span className="font-semibold">Ready-to-Quote Check:</span>{" "}
-          {readyToQuote.reason}
-        </p>
+
+      {summary && (
+        <dl className="grid grid-cols-2 gap-3 border-t border-slate-800 pt-4 sm:grid-cols-5">
+          <div className="rounded border border-slate-800 bg-slate-950/70 px-3 py-2">
+            <dt className="text-[11px] text-slate-400">Confirmed</dt>
+            <dd className="text-lg font-semibold text-teal-400">
+              {summary.confirmed_count}
+            </dd>
+          </div>
+          <div className="rounded border border-slate-800 bg-slate-950/70 px-3 py-2">
+            <dt className="text-[11px] text-slate-400">Unclear</dt>
+            <dd className="text-lg font-semibold text-amber-400">
+              {summary.unclear_count}
+            </dd>
+          </div>
+          <div className="rounded border border-slate-800 bg-slate-950/70 px-3 py-2">
+            <dt className="text-[11px] text-slate-400">Missing</dt>
+            <dd className="text-lg font-semibold text-rose-400">
+              {summary.missing_count}
+            </dd>
+          </div>
+          <div className="rounded border border-slate-800 bg-slate-950/70 px-3 py-2">
+            <dt className="text-[11px] text-slate-400">Excluded</dt>
+            <dd className="text-lg font-semibold text-slate-300">
+              {summary.excluded_count}
+            </dd>
+          </div>
+          <div className="rounded border border-slate-800 bg-slate-950/70 px-3 py-2">
+            <dt className="text-[11px] text-slate-400">Needs Review</dt>
+            <dd className="text-lg font-semibold text-amber-300">
+              {summary.requires_review_count}
+            </dd>
+          </div>
+        </dl>
       )}
     </div>
   );

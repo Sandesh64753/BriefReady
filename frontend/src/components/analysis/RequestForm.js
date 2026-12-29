@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Eraser, Sparkles } from "lucide-react";
+import { AlertCircle, Eraser, Sparkles } from "lucide-react";
 import Button from "@/components/common/Button";
 import LoadingState from "@/components/common/LoadingState";
 import Textarea from "@/components/common/Textarea";
@@ -12,12 +12,11 @@ import {
 } from "@/utils/constants";
 import { countWords, formatNumber } from "@/utils/helpers";
 
-export default function RequestForm({ onResult }) {
+export default function RequestForm({ onResult, onClearResult }) {
   const [message, setMessage] = useState("");
   const [validationError, setValidationError] = useState("");
   const [apiError, setApiError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [response, setResponse] = useState(null);
 
   const charCount = message.length;
   const wordCount = countWords(message);
@@ -26,7 +25,7 @@ export default function RequestForm({ onResult }) {
     setMessage("");
     setValidationError("");
     setApiError("");
-    setResponse(null);
+    if (onClearResult) onClearResult();
   }
 
   function handleLoadExample() {
@@ -57,10 +56,9 @@ export default function RequestForm({ onResult }) {
 
     try {
       const data = await submitAnalysisRequest(trimmed);
-      setResponse(data);
       if (onResult) onResult(data);
     } catch (err) {
-      setApiError(err.message || "Unable to reach the analysis endpoint.");
+      setApiError(err.message || "Unable to complete requirement analysis.");
     } finally {
       setIsLoading(false);
     }
@@ -74,7 +72,8 @@ export default function RequestForm({ onResult }) {
         </h2>
         <p className="text-sm text-slate-400">
           Paste the client&apos;s email, chat message, or project inquiry below.
-          In Phase 1, this validates your input against the FastAPI backend.
+          BriefReady extracts requirements with AI and verifies every quote in
+          Python.
         </p>
       </div>
 
@@ -115,8 +114,9 @@ export default function RequestForm({ onResult }) {
           id="privacy-note"
           className="rounded-md border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs text-slate-400"
         >
-          Your request text will be processed by the configured AI provider when
-          analysis is enabled. No database stores your messages in this MVP.
+          Your request text is sent to the configured AI provider for
+          requirement extraction. No database stores your messages and no
+          request text is logged.
         </p>
 
         <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
@@ -124,20 +124,23 @@ export default function RequestForm({ onResult }) {
             type="button"
             variant="secondaryDark"
             onClick={handleClear}
-            disabled={isLoading || (!message && !response && !apiError)}
+            disabled={isLoading || (!message && !apiError)}
           >
             <Eraser className="h-4 w-4" />
             Clear Input
           </Button>
           <Button type="submit" variant="primary" disabled={isLoading}>
             <Sparkles className="h-4 w-4" />
-            {isLoading ? "Validating..." : "Analyse Request"}
+            {isLoading ? "Analysing..." : "Analyse Request"}
           </Button>
         </div>
       </form>
 
       {isLoading && (
-        <LoadingState dark message="Sending request to FastAPI backend..." />
+        <LoadingState
+          dark
+          message="Extracting requirements and verifying supporting evidence..."
+        />
       )}
 
       {apiError && (
@@ -147,45 +150,9 @@ export default function RequestForm({ onResult }) {
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
           <div>
-            <p className="font-medium">Backend request failed</p>
+            <p className="font-medium">Analysis failed</p>
             <p className="text-xs text-rose-300">{apiError}</p>
           </div>
-        </div>
-      )}
-
-      {response && (
-        <div className="rounded-md border border-teal-800 bg-teal-950/40 p-4 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-teal-300">
-            <CheckCircle2 className="h-4 w-4 text-teal-400" />
-            Phase 1 Backend Validation Accepted
-          </div>
-          <p className="text-sm text-slate-300">{response.message}</p>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-1 pt-1 text-xs sm:grid-cols-4">
-            <div>
-              <dt className="text-slate-400">Phase</dt>
-              <dd className="font-mono font-medium text-slate-100">
-                {response.phase}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">Engine Status</dt>
-              <dd className="font-mono font-medium text-slate-100">
-                {response.engine_status}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">Characters</dt>
-              <dd className="font-mono font-medium text-slate-100">
-                {response.character_count}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">Words</dt>
-              <dd className="font-mono font-medium text-slate-100">
-                {response.word_count}
-              </dd>
-            </div>
-          </dl>
         </div>
       )}
     </section>

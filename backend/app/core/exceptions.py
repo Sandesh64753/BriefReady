@@ -4,6 +4,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.services.llm.base import LLMProviderError
+
 
 class BriefReadyError(Exception):
     """Base application error."""
@@ -19,6 +21,12 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(BriefReadyError)
     async def briefready_error_handler(_request: Request, exc: BriefReadyError) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
+
+    @app.exception_handler(LLMProviderError)
+    async def llm_provider_error_handler(
+        _request: Request, exc: LLMProviderError
+    ) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
     @app.exception_handler(RequestValidationError)

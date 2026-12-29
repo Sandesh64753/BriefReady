@@ -16,7 +16,7 @@ def api_root(settings: Annotated[Settings, Depends(get_settings)]) -> RootRespon
     return RootResponse(
         app_name=settings.app_name,
         version=settings.app_version,
-        phase="phase_1_foundation",
+        phase="phase_2_extraction_engine",
         docs_url="/docs",
         health_url="/health",
     )
@@ -31,7 +31,7 @@ def health_check(settings: Annotated[Settings, Depends(get_settings)]) -> Health
         app_name=settings.app_name,
         version=settings.app_version,
         environment=settings.app_env,
-        phase="phase_1_foundation",
+        phase="phase_2_extraction_engine",
         ai_provider=settings.llm_provider,
         ai_configured=settings.ai_configured,
     )

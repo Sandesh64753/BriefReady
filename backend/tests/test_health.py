@@ -14,7 +14,7 @@ def test_root_endpoint_returns_api_info() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["app_name"] == "BriefReady API"
-    assert payload["phase"] == "phase_1_foundation"
+    assert payload["phase"] == "phase_2_extraction_engine"
     assert payload["docs_url"] == "/docs"
     assert payload["health_url"] == "/health"
 
@@ -30,7 +30,7 @@ def test_health_endpoint_returns_ok() -> None:
     assert payload["status"] == "ok"
     assert payload["app_name"] == "BriefReady API"
     assert payload["version"] == "0.1.0"
-    assert payload["phase"] == "phase_1_foundation"
+    assert payload["phase"] == "phase_2_extraction_engine"
     assert payload["ai_provider"] in {"gemini", "groq"}
     assert isinstance(payload["ai_configured"], bool)
     assert "gemini_api_key" not in payload

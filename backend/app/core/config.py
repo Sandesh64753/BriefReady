@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     llm_provider: Literal["gemini", "groq"] = "gemini"
+    llm_model: str = "gemini-2.5-flash"
+    llm_timeout_seconds: float = 30.0
     gemini_api_key: str = ""
     groq_api_key: str = ""
 
@@ -31,13 +33,18 @@ class Settings(BaseSettings):
         return [origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()]
 
     @property
+    def active_api_key(self) -> str:
+        """Return API key for the active LLM provider."""
+        if self.llm_provider == "gemini":
+            return self.gemini_api_key.strip()
+        if self.llm_provider == "groq":
+            return self.groq_api_key.strip()
+        return ""
+
+    @property
     def ai_configured(self) -> bool:
         """Return whether an API key is set for the active LLM provider."""
-        if self.llm_provider == "gemini":
-            return bool(self.gemini_api_key.strip())
-        if self.llm_provider == "groq":
-            return bool(self.groq_api_key.strip())
-        return False
+        return bool(self.active_api_key)
 
 
 @lru_cache
