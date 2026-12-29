@@ -22,7 +22,7 @@ BriefReady never presents AI-generated assumptions as confirmed client requireme
 
 - **Frontend:** Next.js (App Router, JavaScript), React, Tailwind CSS, Lucide React
 - **Backend:** Python 3.11+, FastAPI, Pydantic, Pydantic Settings, Uvicorn, HTTPX
-- **AI Provider (Modular):** Google Gemini (`gemini-2.5-flash`) or Groq (`llama-3.3-70b-versatile`)
+- **AI Provider (Modular):** Groq (`llama-3.3-70b-versatile`)
 - **Python Package Manager:** `uv` (`pyproject.toml` & `uv.lock`)
 - **Deployment:** Vercel (frontend) & Render (backend)
 
@@ -55,7 +55,7 @@ BriefReady never presents AI-generated assumptions as confirmed client requireme
 ```powershell
 cd backend
 Copy-Item .env.example .env
-# Edit .env and add GEMINI_API_KEY (or set LLM_PROVIDER=groq and add GROQ_API_KEY)
+# Edit .env and add your GROQ_API_KEY
 uv sync --frozen
 uv run uvicorn app.main:app --reload --port 8000
 ```
@@ -87,11 +87,11 @@ Open `http://localhost:3000`.
 ### Backend (`backend/.env.example`)
 - `APP_ENV` — `development` or `production`
 - `ALLOWED_ORIGINS` — Comma-separated frontend origins (e.g. `https://your-app.vercel.app`)
-- `LLM_PROVIDER` — `gemini` or `groq`
-- `LLM_MODEL` — `gemini-2.5-flash` or `llama-3.3-70b-versatile`
+- `LLM_PROVIDER` — `groq`
+- `LLM_MODEL` — `llama-3.3-70b-versatile`
 - `LLM_TIMEOUT_SECONDS` — Provider request timeout (default `30`)
 - `RATE_LIMIT_PER_MINUTE` — Per-IP rate limit for analysis endpoints (default `30`)
-- `GEMINI_API_KEY` / `GROQ_API_KEY` — Kept strictly on the backend
+- `GROQ_API_KEY` — Kept strictly on the backend
 
 ### Frontend (`frontend/.env.example`)
 - `NEXT_PUBLIC_API_URL` — Backend base URL (e.g. `http://localhost:8000` locally, or `https://your-render-backend-url` in production)
@@ -121,7 +121,7 @@ Open `http://localhost:3000`.
 2. Set **Root Directory** to `backend`.
 3. **Build Command:** `uv sync --frozen`
 4. **Start Command:** `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variables: `LLM_PROVIDER`, `LLM_MODEL`, `GEMINI_API_KEY` (or `GROQ_API_KEY`), and `ALLOWED_ORIGINS` (your Vercel URL).
+5. Add environment variables: `LLM_PROVIDER=groq`, `LLM_MODEL=llama-3.3-70b-versatile`, `GROQ_API_KEY`, and `ALLOWED_ORIGINS` (your Vercel URL).
 
 ### Vercel (Frontend)
 1. Import the repository in Vercel with **Root Directory** set to `frontend`.
@@ -143,5 +143,5 @@ Open `http://localhost:3000`.
 
 - No database in the initial MVP (session state resets on page reload).
 - No user authentication.
-- Live requirement extraction requires a valid `GEMINI_API_KEY` or `GROQ_API_KEY` on the backend.
+- Live requirement extraction requires a valid `GROQ_API_KEY` on the backend.
 - AI interpretations are conservative and may still require human review.

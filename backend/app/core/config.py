@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
-    llm_provider: Literal["gemini", "groq"] = "gemini"
-    llm_model: str = "gemini-2.5-flash"
+    llm_provider: Literal["gemini", "groq"] = "groq"
+    llm_model: str = "llama-3.3-70b-versatile"
     llm_timeout_seconds: float = 30.0
     rate_limit_per_minute: int = 30
     gemini_api_key: str = ""
