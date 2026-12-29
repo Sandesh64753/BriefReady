@@ -28,14 +28,14 @@ export default function EmptyState({
         </div>
       )}
       <h3
-        className={`text-sm font-semibold ${
+        className={`text-base font-semibold ${
           dark ? "text-slate-100" : "text-slate-900"
         }`}
       >
         {title}
       </h3>
       <p
-        className={`mx-auto mt-1 max-w-md text-sm ${
+        className={`mx-auto mt-1.5 max-w-lg text-base ${
           dark ? "text-slate-400" : "text-slate-600"
         }`}
       >

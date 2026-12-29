@@ -29,10 +29,10 @@ export default function ApprovalPanel({
     <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h3 className="text-base font-semibold text-white">
+          <h3 className="text-lg font-semibold text-white">
             Human Review &amp; Brief Approval
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-400">
             Approval is an explicit human decision. Outstanding warnings remain
             visible in the approved record.
           </p>

@@ -34,10 +34,10 @@ export default function ClientReplyPanel({
     <div className="space-y-6">
       <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-4">
         <div>
-          <h3 className="text-base font-semibold text-white">
+          <h3 className="text-lg font-semibold text-white">
             Process Client Reply
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-400">
             Paste a follow-up message from the client. BriefReady analyses the
             reply independently, verifies new quotes against the reply text,
             detects conflicts, and recalculates readiness.
@@ -114,9 +114,9 @@ export default function ClientReplyPanel({
                     <StatusBadge status="REQUIRES_REVIEW" />
                   )}
                 </div>
-                <p className="text-xs text-slate-300">{c.explanation}</p>
+                <p className="text-sm text-slate-300">{c.explanation}</p>
                 {(c.previous_value || c.new_value) && (
-                  <div className="grid gap-2 pt-1 text-xs sm:grid-cols-2">
+                  <div className="grid gap-2 pt-1 text-sm sm:grid-cols-2">
                     {c.previous_value && (
                       <div className="rounded border border-slate-800 bg-slate-950 p-2 text-slate-400">
                         <span className="font-semibold text-slate-500">

@@ -63,10 +63,10 @@ export default function DeliverablesPanel({ deliverables, onChange }) {
   return (
     <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-5">
       <div className="border-b border-slate-800 pb-4">
-        <h3 className="text-base font-semibold text-white">
+        <h3 className="text-lg font-semibold text-white">
           Deliverables Checklist ({deliverables.length})
         </h3>
-        <p className="text-xs text-slate-400">
+        <p className="text-sm text-slate-400">
           Confirmed deliverables trace to verified requirements. Click a status
           badge to update status.
         </p>
@@ -143,10 +143,10 @@ export default function DeliverablesPanel({ deliverables, onChange }) {
                   </Button>
                 </div>
               ) : (
-                <p className="text-sm font-medium text-slate-100">{item.name}</p>
+                <p className="text-base font-medium text-slate-100">{item.name}</p>
               )}
 
-              <p className="text-xs text-slate-400">{item.description}</p>
+              <p className="text-sm text-slate-400">{item.description}</p>
             </li>
           ))}
         </ul>

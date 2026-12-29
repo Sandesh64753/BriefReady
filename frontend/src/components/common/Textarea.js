@@ -12,7 +12,7 @@ export default function Textarea({
       {label && (
         <label
           htmlFor={id}
-          className={`block text-sm font-medium ${
+          className={`block text-base font-medium ${
             dark ? "text-slate-200" : "text-slate-900"
           }`}
         >
@@ -26,7 +26,7 @@ export default function Textarea({
       )}
       <textarea
         id={id}
-        className={`w-full rounded-md border px-3.5 py-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500/30 ${
+        className={`w-full rounded-md border px-4 py-3.5 text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500/30 ${
           dark
             ? "bg-slate-950 text-slate-100 placeholder:text-slate-500"
             : "bg-white text-slate-900 placeholder:text-slate-400"
@@ -41,7 +41,7 @@ export default function Textarea({
       />
       {error && (
         <p
-          className={`text-xs font-medium ${
+          className={`text-sm font-medium ${
             dark ? "text-rose-400" : "text-rose-700"
           }`}
         >

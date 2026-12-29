@@ -66,11 +66,11 @@ export default function RequestForm({ onResult, onClearResult }) {
 
   return (
     <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-5">
-      <div className="space-y-1">
-        <h2 className="text-lg font-semibold text-white">
+      <div className="space-y-1.5">
+        <h2 className="text-xl font-semibold text-white">
           Analyse a client request
         </h2>
-        <p className="text-sm text-slate-400">
+        <p className="text-base text-slate-300">
           Paste the client&apos;s email, chat message, or project inquiry below.
           BriefReady extracts requirements with AI and verifies every quote in
           Python.
@@ -95,7 +95,7 @@ export default function RequestForm({ onResult, onClearResult }) {
 
         <div
           id="message-counts"
-          className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400"
+          className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-400"
         >
           <span>
             {formatNumber(charCount)} / {formatNumber(MAX_CLIENT_MESSAGE_LENGTH)}{" "}
@@ -112,7 +112,7 @@ export default function RequestForm({ onResult, onClearResult }) {
 
         <p
           id="privacy-note"
-          className="rounded-md border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs text-slate-400"
+          className="rounded-md border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-300"
         >
           Your request text is sent to the configured AI provider for
           requirement extraction. No database stores your messages and no

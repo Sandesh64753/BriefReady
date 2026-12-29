@@ -283,7 +283,7 @@ export default function AnalyzePage() {
                           className="py-3.5 first:pt-0 last:pb-0 space-y-1"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="text-sm font-medium text-slate-100">
+                            <p className="text-base font-medium text-slate-100">
                               {item.description}
                             </p>
                             <div className="flex items-center gap-2">
@@ -291,7 +291,7 @@ export default function AnalyzePage() {
                               <StatusBadge status={item.status} />
                             </div>
                           </div>
-                          <p className="text-xs text-slate-400">{item.reason}</p>
+                          <p className="text-sm text-slate-400">{item.reason}</p>
                         </li>
                       ))}
                     </ul>

@@ -72,10 +72,10 @@ export default function QuestionsPanel({
     <section className="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h3 className="text-base font-semibold text-white">
+          <h3 className="text-lg font-semibold text-white">
             Clarification Questions ({questions.length})
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-400">
             Grounded in unresolved requirements and missing project details.
             Manually edited questions are preserved on regeneration.
           </p>
@@ -189,7 +189,7 @@ export default function QuestionsPanel({
                 </div>
               ) : (
                 <p
-                  className={`text-sm ${
+                  className={`text-base ${
                     q.status === "answered"
                       ? "line-through text-slate-500"
                       : "text-slate-100"
@@ -199,7 +199,7 @@ export default function QuestionsPanel({
                 </p>
               )}
 
-              <p className="text-xs text-slate-400">Reason: {q.reason}</p>
+              <p className="text-sm text-slate-400">Reason: {q.reason}</p>
             </li>
           ))}
         </ul>
