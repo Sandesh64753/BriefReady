@@ -151,3 +151,10 @@ export async function approveBrief({
     }),
   });
 }
+
+export async function sendConversationMessage(contextPayload) {
+  return apiRequest("/api/v1/conversations/message", {
+    method: "POST",
+    body: JSON.stringify(contextPayload),
+  });
+}

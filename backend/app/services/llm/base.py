@@ -120,5 +120,9 @@ class LLMProvider(ABC):
     model_name: str
 
     @abstractmethod
-    async def extract_requirements(self, client_message: str) -> LLMExtractionResult:
+    async def extract_requirements(
+        self,
+        client_message: str,
+        context_summary: str | None = None,
+    ) -> LLMExtractionResult:
         """Extract structured requirements and project metadata from client_message."""

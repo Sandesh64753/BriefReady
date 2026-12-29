@@ -34,14 +34,25 @@ class GroqProvider(LLMProvider):
         self.model_name = model_name
         self._timeout = timeout_seconds
 
-    async def extract_requirements(self, client_message: str) -> LLMExtractionResult:
+    async def extract_requirements(
+        self,
+        client_message: str,
+        context_summary: str | None = None,
+    ) -> LLMExtractionResult:
+        user_content = (
+            f"PRIOR PROJECT CONTEXT (for reference only — extract evidence ONLY from the new client message below):\n"
+            f"{context_summary}\n\n"
+            f"NEW CLIENT MESSAGE:\n{client_message}"
+            if context_summary
+            else f"Client message:\n{client_message}"
+        )
         payload = {
             "model": self.model_name,
             "temperature": 0.1,
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": EXTRACTION_SYSTEM_PROMPT},
-                {"role": "user", "content": f"Client message:\n{client_message}"},
+                {"role": "user", "content": user_content},
             ],
         }
 

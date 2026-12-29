@@ -6,6 +6,7 @@ import {
   FileSearch,
   FileText,
   GitBranch,
+  History,
   LayoutDashboard,
   Settings,
   X,
@@ -15,6 +16,7 @@ import { WORKSPACE_NAV_ITEMS } from "@/utils/constants";
 const ICON_MAP = {
   LayoutDashboard,
   FileSearch,
+  History,
   FileText,
   GitBranch,
   Settings,

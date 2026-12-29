@@ -6,6 +6,7 @@ export const MAX_CLIENT_MESSAGE_LENGTH = 15000;
 export const WORKSPACE_NAV_ITEMS = [
   { label: "Overview", href: "/dashboard", icon: "LayoutDashboard" },
   { label: "New Analysis", href: "/analyze", icon: "FileSearch" },
+  { label: "Chat History", href: "/history", icon: "History" },
   { label: "Project Briefs", href: "/briefs", icon: "FileText" },
   { label: "How It Works", href: "/how-it-works", icon: "GitBranch" },
   { label: "Settings", href: "/settings", icon: "Settings" },

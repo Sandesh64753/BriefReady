@@ -19,12 +19,18 @@ from app.services.llm.base import LLMProvider
 async def analyze_client_message(
     client_message: str,
     provider: LLMProvider,
+    context_summary: str | None = None,
 ) -> AnalyzeResponse:
     """Run the full Phase 2 extraction, evidence matching, and classification pipeline."""
     started = time.perf_counter()
 
     # 1. LLM interprets (never trusted directly)
-    extraction = await provider.extract_requirements(client_message)
+    if context_summary:
+        extraction = await provider.extract_requirements(
+            client_message, context_summary=context_summary
+        )
+    else:
+        extraction = await provider.extract_requirements(client_message)
 
     # 2. Deterministic Python evidence verification & negation detection
     preprocessed: list[dict] = []

@@ -34,14 +34,25 @@ class GeminiProvider(LLMProvider):
         self.model_name = model_name
         self._timeout = timeout_seconds
 
-    async def extract_requirements(self, client_message: str) -> LLMExtractionResult:
+    async def extract_requirements(
+        self,
+        client_message: str,
+        context_summary: str | None = None,
+    ) -> LLMExtractionResult:
         url = f"{GEMINI_API_BASE}/{self.model_name}:generateContent"
+        user_content = (
+            f"PRIOR PROJECT CONTEXT (for reference only — extract evidence ONLY from the new client message below):\n"
+            f"{context_summary}\n\n"
+            f"NEW CLIENT MESSAGE:\n{client_message}"
+            if context_summary
+            else f"Client message:\n{client_message}"
+        )
         payload = {
             "system_instruction": {"parts": [{"text": EXTRACTION_SYSTEM_PROMPT}]},
             "contents": [
                 {
                     "role": "user",
-                    "parts": [{"text": f"Client message:\n{client_message}"}],
+                    "parts": [{"text": user_content}],
                 }
             ],
             "generationConfig": {
