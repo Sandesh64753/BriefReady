@@ -67,7 +67,9 @@ async def process_client_reply(
     """Independently analyze a client reply, merge with provenance, and recalculate Phase 3 artifacts."""
     # 1. Analyze reply independently against reply text (never concatenated blindly)
     raw_reply_analysis = await analyze_client_message(client_reply, provider)
-    reply_reqs = [r.model_copy(update={"source": "CLIENT_REPLY"}) for r in raw_reply_analysis.requirements]
+    reply_reqs = [
+        r.model_copy(update={"source": "CLIENT_REPLY"}) for r in raw_reply_analysis.requirements
+    ]
     reply_excluded = [
         r.model_copy(update={"source": "CLIENT_REPLY"})
         for r in raw_reply_analysis.excluded_requirements

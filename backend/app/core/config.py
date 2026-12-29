@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     llm_provider: Literal["gemini", "groq"] = "gemini"
     llm_model: str = "gemini-2.5-flash"
     llm_timeout_seconds: float = 30.0
+    rate_limit_per_minute: int = 30
     gemini_api_key: str = ""
     groq_api_key: str = ""
 

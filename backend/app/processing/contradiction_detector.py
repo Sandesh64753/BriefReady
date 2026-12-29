@@ -2,8 +2,8 @@
 
 import re
 
-from app.processing.negation_detector import EXCLUSION_PATTERNS
-from app.processing.text_normalizer import split_sentences, tokenize_content_words
+from app.processing.negation_detector import EXCLUSION_PATTERNS, _split_clauses
+from app.processing.text_normalizer import tokenize_content_words
 
 _STOPWORDS = {
     "i",
@@ -106,16 +106,16 @@ def detect_contradictions(
                 conflicts[item_a["id"]] = msg
                 conflicts[item_b["id"]] = msg
 
-    # 2. Cross-check positive items against negated sentences in original_message
-    negated_sentences = [
-        sent for sent in split_sentences(original_message) if _sentence_has_exclusion(sent)
+    # 2. Cross-check positive items against negated clauses in original_message
+    negated_clauses = [
+        clause for clause in _split_clauses(original_message) if _sentence_has_exclusion(clause)
     ]
     for item in items:
         if item["is_negated"] or item["id"] in conflicts:
             continue
         item_tokens = _topic_tokens(item["description"])
-        for neg_sent in negated_sentences:
-            neg_tokens = _topic_tokens(neg_sent)
+        for neg_clause in negated_clauses:
+            neg_tokens = _topic_tokens(neg_clause)
             overlap = item_tokens & neg_tokens
             if len(overlap) >= 2 or (len(overlap) == 1 and len(item_tokens) <= 2):
                 topic = ", ".join(sorted(overlap))

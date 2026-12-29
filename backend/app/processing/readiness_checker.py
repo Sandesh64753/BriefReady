@@ -25,7 +25,15 @@ def evaluate_readiness(
     # 2. Unclear high-impact requirements block quotation
     for req in analysis.requirements:
         if req.status == "unclear" and not req.has_contradiction:
-            if req.category in {"budget", "deadline", "timeline", "functional", "feature", "integration", "objective"}:
+            if req.category in {
+                "budget",
+                "deadline",
+                "timeline",
+                "functional",
+                "feature",
+                "integration",
+                "objective",
+            }:
                 blocking.append(f"Unclear {req.category} ({req.id}): {req.description}")
             else:
                 non_blocking.append(f"Secondary clarification ({req.id}): {req.description}")

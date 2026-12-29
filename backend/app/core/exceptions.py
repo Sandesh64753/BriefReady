@@ -24,9 +24,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
     @app.exception_handler(LLMProviderError)
-    async def llm_provider_error_handler(
-        _request: Request, exc: LLMProviderError
-    ) -> JSONResponse:
+    async def llm_provider_error_handler(_request: Request, exc: LLMProviderError) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
     @app.exception_handler(RequestValidationError)

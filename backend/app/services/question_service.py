@@ -68,7 +68,9 @@ def generate_clarification_questions(
                 question_text=q_text,
                 related_requirement_id=req.id,
                 priority=priority,
-                reason=req.clarification_reason or req.review_reason or "Requirement needs clarification.",
+                reason=req.clarification_reason
+                or req.review_reason
+                or "Requirement needs clarification.",
                 status="pending",
             )
         )

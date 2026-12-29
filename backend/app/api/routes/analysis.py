@@ -2,9 +2,10 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 
 from app.core.config import Settings, get_settings
+from app.core.security import enforce_rate_limit
 from app.schemas.analysis import AnalyzeResponse
 from app.schemas.request import AnalyzeRequest
 from app.services.analysis_service import analyze_client_message
@@ -23,10 +24,12 @@ def get_configured_llm_provider(
 
 @router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze_request(
+    request: Request,
     payload: AnalyzeRequest,
     settings: Annotated[Settings, Depends(get_settings)],
     provider_override: Annotated[LLMProvider | None, Depends(get_configured_llm_provider)],
 ) -> AnalyzeResponse:
     """Extract, verify, and classify requirements from an unstructured client message."""
+    enforce_rate_limit(request, settings.rate_limit_per_minute)
     provider = provider_override or get_llm_provider(settings)
     return await analyze_client_message(payload.client_message, provider)

@@ -27,7 +27,7 @@ def generate_project_brief(
     )
 
     confirmed_reqs = [
-        f"{r.id}: {r.description} (Evidence: \"{r.evidence}\")"
+        f'{r.id}: {r.description} (Evidence: "{r.evidence}")'
         if r.evidence
         else f"{r.id}: {r.description}"
         for r in analysis.requirements
@@ -42,9 +42,7 @@ def generate_project_brief(
 
     deliv_list = deliverables or []
     confirmed_deliverables = [
-        f"{d.id}: {d.name}"
-        for d in deliv_list
-        if d.status in {"CONFIRMED", "COMPLETED"}
+        f"{d.id}: {d.name}" for d in deliv_list if d.status in {"CONFIRMED", "COMPLETED"}
     ]
 
     missing_items = [
@@ -62,9 +60,7 @@ def generate_project_brief(
         constraints.append(f"Excluded ({ex.id}): {ex.description}")
 
     dependencies = [
-        r.description
-        for r in analysis.requirements
-        if r.category in {"dependency", "integration"}
+        r.description for r in analysis.requirements if r.category in {"dependency", "integration"}
     ]
 
     acceptance_criteria = [
@@ -78,8 +74,16 @@ def generate_project_brief(
         ]
 
     open_decisions = [
-        *[f"Clarify {r.id}: {r.description}" for r in analysis.requirements if r.status == "unclear"],
-        *[f"Resolve missing {m.field_name}: {m.description}" for m in analysis.missing_information if m.blocking_for_quote],
+        *[
+            f"Clarify {r.id}: {r.description}"
+            for r in analysis.requirements
+            if r.status == "unclear"
+        ],
+        *[
+            f"Resolve missing {m.field_name}: {m.description}"
+            for m in analysis.missing_information
+            if m.blocking_for_quote
+        ],
     ]
 
     items_requiring_confirmation = [

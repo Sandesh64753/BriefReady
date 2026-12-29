@@ -68,21 +68,30 @@ class LLMConfigurationError(LLMProviderError):
 class LLMRateLimitError(LLMProviderError):
     """Raised when the LLM provider returns HTTP 429 rate limit."""
 
-    def __init__(self, message: str = "AI provider rate limit exceeded. Please retry shortly.") -> None:
+    def __init__(
+        self,
+        message: str = "Requirement analysis is temporarily unavailable due to rate limits. Please try again shortly.",
+    ) -> None:
         super().__init__(message, status_code=429)
 
 
 class LLMTimeoutError(LLMProviderError):
     """Raised when the LLM provider request times out."""
 
-    def __init__(self, message: str = "AI provider request timed out.") -> None:
+    def __init__(
+        self,
+        message: str = "The analysis is taking longer than expected. Please retry.",
+    ) -> None:
         super().__init__(message, status_code=504)
 
 
 class LLMInvalidOutputError(LLMProviderError):
     """Raised when the LLM returns malformed or schema-invalid JSON."""
 
-    def __init__(self, message: str = "AI provider returned invalid structured output.") -> None:
+    def __init__(
+        self,
+        message: str = "Requirement analysis returned an unexpected format. Please try again.",
+    ) -> None:
         super().__init__(message, status_code=502)
 
 

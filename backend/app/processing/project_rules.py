@@ -66,7 +66,16 @@ COMMON_RULES: tuple[ChecklistRule, ...] = (
         reason="Content delays are a primary cause of project timeline slippage.",
         priority="MEDIUM",
         blocking_for_quote=False,
-        keywords=("logo", "branding", "photos", "photographs", "images", "copy", "content", "assets"),
+        keywords=(
+            "logo",
+            "branding",
+            "photos",
+            "photographs",
+            "images",
+            "copy",
+            "content",
+            "assets",
+        ),
     ),
     ChecklistRule(
         field_name="acceptance_criteria",
@@ -85,7 +94,17 @@ ECOMMERCE_RULES: tuple[ChecklistRule, ...] = (
         reason="Online ordering flows depend on payment method selection.",
         priority="HIGH",
         blocking_for_quote=True,
-        keywords=("stripe", "paypal", "payment", "pay online", "pay at", "checkout", "card", "cash on", "cod"),
+        keywords=(
+            "stripe",
+            "paypal",
+            "payment",
+            "pay online",
+            "pay at",
+            "checkout",
+            "card",
+            "cash on",
+            "cod",
+        ),
     ),
     ChecklistRule(
         field_name="fulfillment_method",
@@ -150,7 +169,10 @@ WEB_APP_RULES: tuple[ChecklistRule, ...] = (
 def infer_project_category(project_type: str | None, message: str) -> str:
     """Infer a broad project category for selecting relevant missing-info rules."""
     combined = f"{project_type or ''} {message}".lower()
-    if any(k in combined for k in ("shop", "store", "ecommerce", "e-commerce", "order", "cart", "bakery")):
+    if any(
+        k in combined
+        for k in ("shop", "store", "ecommerce", "e-commerce", "order", "cart", "bakery")
+    ):
         return "ecommerce"
     if any(k in combined for k in ("portfolio", "personal site", "resume")):
         return "portfolio"

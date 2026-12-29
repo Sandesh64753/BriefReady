@@ -74,6 +74,8 @@ class GeminiProvider(LLMProvider):
             data = response.json()
             text = data["candidates"][0]["content"]["parts"][0]["text"]
         except (ValueError, KeyError, IndexError, TypeError) as exc:
-            raise LLMInvalidOutputError("Unexpected response structure from Google Gemini.") from exc
+            raise LLMInvalidOutputError(
+                "Unexpected response structure from Google Gemini."
+            ) from exc
 
         return parse_llm_json_output(text)

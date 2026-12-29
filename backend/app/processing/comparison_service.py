@@ -20,9 +20,12 @@ def compare_analyses(
                 RequirementChange(
                     change_type="CONFLICTED",
                     topic=req.category,
-                    previous_value=prev.evidence or prev.description if prev else "Previously excluded",
+                    previous_value=prev.evidence or prev.description
+                    if prev
+                    else "Previously excluded",
                     new_value=req.evidence or req.description,
-                    explanation=req.review_reason or "Client reply conflicts with an earlier requirement.",
+                    explanation=req.review_reason
+                    or "Client reply conflicts with an earlier requirement.",
                     related_requirement_id=req.id,
                     requires_human_review=True,
                 )
@@ -34,7 +37,7 @@ def compare_analyses(
                     topic=req.category,
                     previous_value=None,
                     new_value=req.description,
-                    explanation=f"New requirement extracted from client reply (evidence: \"{req.evidence or ''}\").",
+                    explanation=f'New requirement extracted from client reply (evidence: "{req.evidence or ""}").',
                     related_requirement_id=req.id,
                     requires_human_review=req.needs_review,
                 )
@@ -70,7 +73,8 @@ def compare_analyses(
                     topic=req.category,
                     previous_value=req.description,
                     new_value=req.description,
-                    explanation=req.clarification_reason or "Requirement remains unclear after client reply.",
+                    explanation=req.clarification_reason
+                    or "Requirement remains unclear after client reply.",
                     related_requirement_id=req.id,
                     requires_human_review=True,
                 )

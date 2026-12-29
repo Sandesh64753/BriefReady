@@ -39,11 +39,11 @@ def _matches_any(text: str, patterns: list[str]) -> str | None:
 
 
 def _split_clauses(text: str) -> list[str]:
-    """Split text into clauses so ', but ...' negations stay scoped to their clause."""
+    """Split text into clauses so ', but ...' or 'without ...' negations stay scoped."""
     parts: list[str] = []
     for sentence in split_sentences(text):
         clauses = re.split(
-            r"(?:,\s*(?:but|however|though|although)\b|;|\bbut\b)",
+            r"(?:,\s*(?:but|however|though|although)\b|;|\bbut\b|,\s*(?=\bwithout\b)|\s+(?=\bwithout\b))",
             sentence,
             flags=re.IGNORECASE,
         )

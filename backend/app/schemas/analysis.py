@@ -24,7 +24,9 @@ class MissingInfoItem(BaseModel):
     description: str
     reason: str
     priority: Literal["HIGH", "MEDIUM", "LOW"]
-    status: Literal["MISSING", "PARTIALLY_AVAILABLE", "NEEDS_CLARIFICATION", "RESOLVED", "missing"] = "MISSING"
+    status: Literal[
+        "MISSING", "PARTIALLY_AVAILABLE", "NEEDS_CLARIFICATION", "RESOLVED", "missing"
+    ] = "MISSING"
     blocking_for_quote: bool = True
 
 

@@ -10,9 +10,7 @@ def generate_deliverables(
 ) -> list[DeliverableItem]:
     """Generate deliverables from confirmed/unclear requirements without inventing scope."""
     preserved = [d for d in (existing_deliverables or []) if d.manually_edited]
-    preserved_req_ids = {
-        req_id for d in preserved for req_id in d.supporting_requirement_ids
-    }
+    preserved_req_ids = {req_id for d in preserved for req_id in d.supporting_requirement_ids}
 
     deliverables: list[DeliverableItem] = list(preserved)
     counter = len(deliverables) + 1

@@ -2,10 +2,11 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 
 from app.api.routes.analysis import get_configured_llm_provider
 from app.core.config import Settings, get_settings
+from app.core.security import enforce_rate_limit
 from app.processing.comparison_service import compare_analyses
 from app.processing.readiness_checker import evaluate_readiness
 from app.schemas.phase3 import (
@@ -63,11 +64,13 @@ def ready_check_endpoint(payload: ReadyCheckRequest) -> ReadinessResult:
 
 @router.post("/reply/analyze", response_model=ReplyAnalyzeResponse)
 async def analyze_reply_endpoint(
+    request: Request,
     payload: ReplyAnalyzeRequest,
     settings: Annotated[Settings, Depends(get_settings)],
     provider_override: Annotated[LLMProvider | None, Depends(get_configured_llm_provider)],
 ) -> ReplyAnalyzeResponse:
     """Analyze a new client reply independently, compare changes, and update Phase 3 artifacts."""
+    enforce_rate_limit(request, settings.rate_limit_per_minute)
     provider = provider_override or get_llm_provider(settings)
     return await process_client_reply(
         original_message=payload.original_message,
