@@ -116,6 +116,17 @@ Open `http://localhost:3000`.
 
 ## Deployment
 
+### Docker (Full Stack)
+
+Ensure `backend/.env` exists (copy from `backend/.env.example` and add your `GROQ_API_KEY`):
+
+```powershell
+docker compose up --build
+```
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:8000` (`/health`, `/docs`)
+
 ### Render (Backend)
 1. Create a new **Web Service** on Render connected to this repository (or use [render.yaml](render.yaml)).
 2. Set **Root Directory** to `backend`.
