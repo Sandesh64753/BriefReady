@@ -116,7 +116,18 @@ Open `http://localhost:3000`.
 
 ## Deployment
 
-### Docker (Full Stack)
+### Docker (Single Container for Render Web Service)
+
+Deploy the entire frontend + backend as **one Render Web Service** using the root [Dockerfile](Dockerfile):
+1. Create a **Web Service** on Render connected to your GitHub repo.
+2. Set **Language / Runtime** to **Docker** (Root Directory: `.`, Dockerfile Path: `./Dockerfile`).
+3. Add Environment Variables:
+   - `APP_ENV=production`
+   - `LLM_PROVIDER=groq`
+   - `LLM_MODEL=llama-3.3-70b-versatile`
+   - `GROQ_API_KEY=<your_groq_api_key>`
+
+### Docker Compose (Local Multi-Container)
 
 Ensure `backend/.env` exists (copy from `backend/.env.example` and add your `GROQ_API_KEY`):
 

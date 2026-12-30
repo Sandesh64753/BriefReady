@@ -1,12 +1,12 @@
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_URL ??
+  process.env.NEXT_PUBLIC_API_BASE_URL ??
   "http://localhost:8000";
 
 const DEFAULT_TIMEOUT_MS = 35000;
 
 export function getApiBaseUrl() {
-  return API_BASE_URL;
+  return API_BASE_URL || "Same-Origin (/api/v1)";
 }
 
 /**
